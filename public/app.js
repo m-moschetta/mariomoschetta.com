@@ -48,6 +48,7 @@
         eyebrow: "Le cose che ho costruito",
         lead: "Ogni progetto qui è partito da un'intuizione che sembrava in anticipo. Oggi è qualcosa che esiste, e che qualcuno usa.",
         names: [
+          { t: "Schermo Agenti", meta: "macOS · open source", linkKey: "schermo" },
           { t: "Fyblo", meta: "Fintech · 2021—2025", linkKey: "fyblo" },
           { t: "Pathway", meta: "Growth · edtech", linkKey: "pathway" },
           { t: "CrmAI", meta: "SaaS · Thinking · live", linkKey: "crmai" },
@@ -108,6 +109,7 @@
         eyebrow: "What I've built",
         lead: "Every project here started from a hunch that looked early. Today it's something that exists, and that someone uses.",
         names: [
+          { t: "Schermo Agenti", meta: "macOS · open source", linkKey: "schermo" },
           { t: "Fyblo", meta: "Fintech · 2021—2025", linkKey: "fyblo" },
           { t: "Pathway", meta: "Growth · edtech", linkKey: "pathway" },
           { t: "CrmAI", meta: "SaaS · Thinking · live", linkKey: "crmai" },

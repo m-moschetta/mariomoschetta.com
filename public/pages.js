@@ -43,6 +43,7 @@
       progetti: {
         eyebrow: "Progetti", h: "Le cose che ho costruito.", sourcesLabel: "Fonti",
         lead: "Ogni progetto è partito da un'intuizione che sembrava in anticipo. Oggi esiste, ed è usato da qualcuno.",
+        schermo: { d: "Quando mi allontano dal Mac, Schermo Agenti copre il display OLED di nero. Vedo a che punto sono gli agenti e tra quanto il primo dovrebbe finire.", alt: "Due agenti al lavoro su Calendario e Mappa dei sentieri. Il primo dovrebbe finire tra cinque minuti.", download: "Scarica per Mac" },
         cases: [
           { t: "Fyblo", meta: "Fintech regolamentata · 2021—2025 · Co-founder", d: "Una fintech per portare gli strumenti finanziari sulla blockchain, quando in pochi pensavano avesse senso. Abbiamo costruito la piattaforma DLT, un wallet proprietario per custodire asset digitali in Europa e le prime tokenizzazioni di strumenti partecipativi. A crederci sono stati investitori come CDP Venture Capital, Zest, Credem e Nexi, fino alla call DLT del Milano Hub di Banca d'Italia. Nel 2025 tecnologia e asset sono passati ad Add Value.", tags: ["tokenizzazione", "wallet proprietario", "DLT", "fintech regolamentata"], proof: "Investitori: CDP Venture Capital · Zest · Credem · Nexi", link: "Fyblo", linkKey: "fyblo", sources: [{ l: "Annuncio Zest VC", u: "https://www.instagram.com/p/DUA1b35iGkS/" }, { l: "Crunchbase", u: "https://www.crunchbase.com/organization/fyblo" }, { l: "AziendaBanca", u: "https://www.aziendabanca.it/notizie/fintech-insurtech/re-token" }] },
           { t: "Pathway", meta: "Edtech · Head of Growth · Mondadori PLAI 2024", d: "In Pathway ho fatto crescere Way2IELTS — una academy AI per la preparazione alla certificazione d'inglese — fino a migliaia di persone, su B2C e B2B. Selezionata nell'acceleratore Mondadori PLAI e in partnership con il British Council. La prova che so portare a mercato, non solo a compimento.", tags: ["growth", "B2C + B2B", "AI academy"], proof: "Migliaia di utenti · Mondadori PLAI · British Council", link: "Pathway", linkKey: "pathway", sources: [{ l: "Mondadori PLAI", u: "https://www.mondadorigroup.com/media-room/news-and-press-releases/2024/11-startups-for-plais-first-acceleration-round" }, { l: "Primaonline", u: "https://www.primaonline.it/2025/02/06/432642/mondadori-accelera-sullai-e-lancia-le-start-up-di-plai/" }, { l: "Way2IELTS", u: "https://www.way2ielts.com/" }] },
@@ -170,6 +171,7 @@
       progetti: {
         eyebrow: "Projects", h: "What I've built.", sourcesLabel: "Sources",
         lead: "Every project started from a hunch that looked early. Today it exists, and someone uses it.",
+        schermo: { d: "When I leave coding agents running on my Mac, the OLED screen goes black. I can see who’s working and how long until the first agent finishes.", alt: "Two agents working on a calendar and a trail map. The first should finish in five minutes.", download: "Download for Mac" },
         cases: [
           { t: "Fyblo", meta: "Regulated fintech · 2021—2025 · Co-founder", d: "A fintech bringing financial instruments onto the blockchain, when few thought it made sense. We built the DLT platform, a proprietary wallet to custody digital assets in Europe, and the first tokenizations of participatory instruments. The believers were investors like CDP Venture Capital, Zest, Credem and Nexi, all the way to the DLT call of the Bank of Italy's Milano Hub. In 2025 the technology and assets passed to Add Value.", tags: ["tokenization", "proprietary wallet", "DLT", "regulated fintech"], proof: "Investors: CDP Venture Capital · Zest · Credem · Nexi", link: "Fyblo", linkKey: "fyblo", sources: [{ l: "Zest VC announcement", u: "https://www.instagram.com/p/DUA1b35iGkS/" }, { l: "Crunchbase", u: "https://www.crunchbase.com/organization/fyblo" }, { l: "AziendaBanca", u: "https://www.aziendabanca.it/notizie/fintech-insurtech/re-token" }] },
           { t: "Pathway", meta: "Edtech · Head of Growth · Mondadori PLAI 2024", d: "At Pathway I grew Way2IELTS — an AI academy for English certification prep — to thousands of people, across B2C and B2B. Selected into the Mondadori PLAI accelerator and partnered with the British Council. Proof that I take things to market, not just to completion.", tags: ["growth", "B2C + B2B", "AI academy"], proof: "Thousands of users · Mondadori PLAI · British Council", link: "Pathway", linkKey: "pathway", sources: [{ l: "Mondadori PLAI", u: "https://www.mondadorigroup.com/media-room/news-and-press-releases/2024/11-startups-for-plais-first-acceleration-round" }, { l: "Primaonline", u: "https://www.primaonline.it/2025/02/06/432642/mondadori-accelera-sullai-e-lancia-le-start-up-di-plai/" }, { l: "Way2IELTS", u: "https://www.way2ielts.com/" }] },
@@ -371,6 +373,14 @@
 
   function progettiBody(t) {
     var p = t.progetti;
+    var app = '<section class="mm-card mm-card--flush case" id="schermo-agenti" aria-labelledby="titolo-schermo">' +
+      '<div><h2 class="case__name" id="titolo-schermo">Schermo Agenti</h2>' +
+      '<span class="case__meta">macOS 14.4+ · Apple Silicon &amp; Intel · MIT</span>' +
+      '<p class="case__body">' + esc(p.schermo.d) + '</p>' +
+      '<div class="case__link"><a class="mm-btn mm-btn--primary mm-btn--sm" href="https://github.com/m-moschetta/schermo-agenti/releases/latest/download/SchermoAgenti.zip">' +
+      '<i data-lucide="download" aria-hidden="true"></i>' + esc(p.schermo.download) + '</a>' +
+      outlink("GitHub", 'href="https://github.com/m-moschetta/schermo-agenti"') + '</div></div>' +
+      '<img src="assets/schermo-agenti.png" width="620" height="410" alt="' + esc(p.schermo.alt) + '"></section>';
     var cases = p.cases.map(function (c) {
       var tags = c.tags.map(function (tag) { return '<span class="mm-tag">' + esc(tag) + '</span>'; }).join("");
       var link = c.link ? '<div class="case__link">' + outlink(c.link, 'data-link="' + c.linkKey + '" href="#"') + '</div>' : "";
@@ -383,7 +393,7 @@
     return '<section class="section pagehead"><div class="wrap">' + eyebrow(p.eyebrow) +
       '<h1 class="pagehead__h">' + esc(p.h) + '</h1><p class="pagehead__lead">' + esc(p.lead) + '</p>' +
       '<img class="pagehead__img" src="assets/mario-pitch.jpg" alt="Mario presenta Fyblo sul palco" loading="lazy"></div></section>' +
-      '<section class="section sec-sand"><div class="wrap"><div class="cases stack">' + cases + '</div></div></section>';
+      '<section class="section sec-sand"><div class="wrap">' + app + '<div class="cases stack">' + cases + '</div></div></section>';
   }
 
   function aziendeBody(t) {
